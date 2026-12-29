@@ -1,0 +1,8 @@
+A.L FINANCE — pacote com ícone de instalação
+Abra index.html para testar no computador.
+
+Para instalar como aplicativo na tela inicial do celular/tablet, publique esta pasta em um endereço HTTPS (por exemplo, GitHub Pages) e abra o endereço no navegador.
+iPhone/iPad: Safari > Compartilhar > Adicionar à Tela de Início.
+Android: Chrome > menu > Instalar app ou Adicionar à tela inicial (a opção varia conforme o aparelho).
+
+O pacote inclui manifest.webmanifest, service-worker.js, favicon e ícones de instalação de 192x192 e 512x512. Os dados financeiros ficam salvos localmente no navegador; exporte backups regularmente.

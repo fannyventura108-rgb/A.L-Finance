@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050607">
+<meta name="description" content="A.L Finance — planejamento hoje, liberdade amanhã.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#080808">
+<title>A.L Finance</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash" class="splash">
+  <div class="splash-shade"></div>
+  <div class="brand"><span class="crown">♛</span><strong>A.L</strong><span>FINANCE</span></div>
+  <p>PLANEJE • CONTROLE • CONQUISTE</p>
+  <button id="enterBtn" class="gold-btn">ENTRAR NO A.L FINANCE</button>
+</div>
+
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <div><div class="eyebrow">SEU CONTROLE FINANCEIRO</div><h1>A.L <span>FINANCE</span></h1></div>
+    <button id="wallpaperBtn" class="icon-btn" title="Trocar wallpaper">◐</button>
+  </header>
+  <nav class="tabs">
+    <button class="tab active" data-page="inicio">Início</button>
+    <button class="tab" data-page="lancamentos">Lançamentos</button>
+    <button class="tab" data-page="calendario">Calendário</button>
+    <button class="tab" data-page="guardar">Guardar</button>
+  </nav>
+
+  <main>
+    <section id="page-inicio" class="page">
+      <div class="welcome"><div class="eyebrow" id="today"></div><h2>Seu dinheiro, suas regras.</h2><p>Organize hoje. Conquiste amanhã.</p></div>
+      <div class="summary-grid">
+        <article class="metric"><small>ENTRADAS DO MÊS</small><b id="incomeTotal">R$ 0,00</b></article>
+        <article class="metric"><small>GASTOS DO MÊS</small><b id="expenseTotal" class="red">R$ 0,00</b></article>
+        <article class="metric"><small>SALDO DO MÊS</small><b id="balanceTotal" class="gold">R$ 0,00</b></article>
+      </div>
+      <article class="panel">
+        <div class="panel-head"><h3>Movimentação do mês</h3><span class="legend"><i class="green-dot"></i> Entradas <i class="red-dot"></i> Gastos</span></div>
+        <div id="chart" class="chart"></div>
+        <div class="chart-foot"><span>Entradas <b id="chartIncome">R$ 0,00</b></span><span>Gastos <b id="chartExpense">R$ 0,00</b></span></div>
+      </article>
+      <div class="quick-actions">
+        <button class="quick" data-open="lancamentos" data-kind="entrada"><span>＋</span>Adicionar entrada</button>
+        <button class="quick" data-open="lancamentos" data-kind="saida"><span>−</span>Adicionar gasto</button>
+      </div>
+      <article class="panel"><div class="panel-head"><h3>Próximas contas</h3><button class="text-btn" data-open="calendario">Ver calendário →</button></div><div id="upcoming"></div></article>
+    </section>
+
+    <section id="page-lancamentos" class="page hidden">
+      <h2>Lançamentos</h2><p class="muted">Registre salários, outras entradas e despesas.</p>
+      <article class="panel form-panel">
+        <div class="switch"><button id="typeIncome" class="selected">Entrada</button><button id="typeExpense">Gasto</button></div>
+        <form id="transactionForm">
+          <label>Descrição<input id="description" required placeholder="Ex.: Salário, mercado, combustível"></label>
+          <div class="two"><label>Valor (R$)<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0,00"></label><label>Data<input id="transactionDate" type="date" required></label></div>
+          <label>Categoria<select id="category"><option>Salário</option><option>Moradia</option><option>Alimentação</option><option>Transporte</option><option>Saúde</option><option>Lazer</option><option>Contas</option><option>Outros</option></select></label>
+          <button class="gold-btn full" type="submit">SALVAR LANÇAMENTO</button>
+        </form>
+      </article>
+      <article class="panel"><div class="panel-head"><h3>Histórico</h3><span id="transactionCount" class="muted"></span></div><div id="transactions"></div></article>
+    </section>
+
+    <section id="page-calendario" class="page hidden">
+      <h2>Calendário de contas</h2><p class="muted">Cadastre vencimentos e acompanhe os próximos pagamentos.</p>
+      <article class="panel">
+        <div class="calendar-head"><button id="prevMonth">‹</button><h3 id="monthLabel"></h3><button id="nextMonth">›</button></div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </article>
+      <article class="panel form-panel">
+        <h3>Adicionar conta futura</h3>
+        <form id="billForm">
+          <label>Nome da conta<input id="billName" required placeholder="Ex.: Aluguel, energia, internet"></label>
+          <div class="two"><label>Valor (R$)<input id="billAmount" type="number" min="0.01" step="0.01" required placeholder="0,00"></label><label>Vencimento<input id="billDate" type="date" required></label></div>
+          <button class="gold-btn full" type="submit">ADICIONAR AO CALENDÁRIO</button>
+        </form>
+      </article>
+      <article class="panel"><h3>Contas cadastradas</h3><div id="bills"></div></article>
+    </section>
+
+    <section id="page-guardar" class="page hidden">
+      <h2>Guardar dinheiro</h2><p class="muted">Acompanhe o valor reservado e avance em direção às suas metas.</p>
+      <article class="panel savings-panel">
+        <div class="eyebrow">TOTAL GUARDADO</div><div class="saving-total" id="savedTotal">R$ 0,00</div>
+        <div class="progress"><span id="savingProgress"></span></div><small id="savingCaption">Defina uma meta para começar.</small>
+      </article>
+      <article class="panel form-panel">
+        <h3>Registrar dinheiro guardado</h3>
+        <form id="savingForm">
+          <label>Descrição<input id="savingDescription" placeholder="Ex.: Reserva de emergência" required></label>
+          <label>Valor (R$)<input id="savingAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
+          <button class="gold-btn full" type="submit">GUARDAR VALOR</button>
+        </form>
+      </article>
+      <article class="panel form-panel">
+        <h3>Minha meta</h3>
+        <form id="goalForm"><label>Valor desejado (R$)<input id="goalAmount" type="number" min="0" step="0.01" placeholder="Ex.: 5000"></label><button class="outline-btn full" type="submit">ATUALIZAR META</button></form>
+      </article>
+      <article class="panel"><h3>Histórico de economias</h3><div id="savingsHistory"></div></article>
+    </section>
+  </main>
+  <footer> A.L FINANCE <span>•</span> PLANEJE. CONTROLE. CONQUISTE.</footer>
+</div>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+}
+</script>
+</body></html>
