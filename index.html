@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050607"><meta name="description" content="A.L Finance — planejamento hoje, liberdade amanhã.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><title>A.L Finance</title><link rel="stylesheet" href="style.css?v=2">
+</head><body>
+<div id="splash" class="splash" aria-label="Abertura A.L Finance">
+ <div class="splash-overlay"></div>
+ <div class="splash-brand"><strong>A.L</strong><span>FINANCE</span></div>
+ <div class="splash-tag">PLANEJE • CONTROLE • CONQUISTE</div>
+ <div class="loading"><span></span></div>
+ <small>PREPARANDO SEU CONTROLE FINANCEIRO</small>
+</div>
+<div id="app" class="app hidden">
+ <header class="header"><button id="menuBtn" class="hamb" aria-label="Mais opções">☰</button><div class="logo"><b>A.L</b><strong>FINANCE</strong><small>CONTROLE FINANCEIRO</small></div><button class="profile" aria-label="A.L Finance">●</button></header>
+ <main>
+  <section id="inicio" class="page">
+   <div class="greeting"><small id="today"></small><h2 id="greeting">Bem-vindo!</h2><p>Seu dinheiro, suas regras.</p></div>
+   <div class="metrics">
+    <div><i class="up">↗</i><b id="incomeSum">R$ 0,00</b><small>Entradas</small></div>
+    <div><i class="down">↘</i><b id="expenseSum">R$ 0,00</b><small>Gastos</small></div>
+    <div><i class="coin">$</i><b id="balanceSum">R$ 0,00</b><small>Saldo</small></div>
+   </div>
+   <article class="panel"><div class="panel-title"><h3>Movimentação do mês</h3><div class="legend"><span><i class="dot green"></i>Entradas</span><span><i class="dot red"></i>Gastos</span></div></div><div id="barChart" class="bar-chart"></div></article>
+   <article class="panel category-panel"><h3>Gastos por categoria</h3><div class="category-content"><div class="donut-wrap"><div id="donut" class="donut"><div><b id="donutTotal">R$ 0,00</b><small>Total</small></div></div></div><div id="categoryLegend" class="category-legend"></div></div></article>
+   <div class="quick-grid"><button data-new-kind="entrada"><span class="quick-icon green-bg">＋</span>Adicionar entrada</button><button data-new-kind="saida"><span class="quick-icon red-bg">−</span>Adicionar gasto</button></div>
+   <article class="panel"><div class="panel-title"><h3>Contas pendentes</h3><button id="addBillShortcut" class="link">Adicionar conta</button></div><div id="homeBills"></div></article>
+  </section>
+  <section id="lancamentos" class="page hidden">
+   <h2>Lançamentos</h2><div class="switch"><button id="showIncome" class="selected">Entradas</button><button id="showExpense">Gastos</button></div>
+   <div class="total-card"><small id="transactionCaption">Total</small><strong id="transactionTotal">R$ 0,00</strong></div>
+   <div id="transactionFilters" class="filters"><button class="selected" data-filter="Todos">Todos</button><button data-filter="Salário">Salário</button><button data-filter="Moradia">Moradia</button><button data-filter="Alimentação">Alimentação</button><button data-filter="Transporte">Transporte</button><button data-filter="Contas">Contas</button><button data-filter="Outros">Outros</button></div>
+   <article class="panel form-panel"><div class="panel-title"><h3 id="formHeading">Novo lançamento</h3><button id="newTransaction" class="gold-round">＋</button></div><div id="transactionFormPanel" class="hidden"><form id="transactionForm"><label>Descrição<input id="txTitle" required></label><div class="two"><label>Valor<input id="txValue" type="number" min="0.01" step="0.01" required></label><label>Data<input id="txDate" type="date" required></label></div><label>Categoria<select id="txCategory"><option>Salário</option><option>Moradia</option><option>Alimentação</option><option>Transporte</option><option>Saúde</option><option>Lazer</option><option>Contas</option><option>Outros</option></select></label><button class="gold-button full" type="submit">Salvar lançamento</button></form></div></article>
+   <article class="panel"><h3 id="transactionHeading">Histórico</h3><div id="transactionList"></div></article>
+  </section>
+  <section id="entradas" class="page hidden"><h2>Entradas</h2><div class="total-card"><small>Total de entradas no mês</small><strong id="incomePageTotal">R$ 0,00</strong></div><article class="panel"><div id="incomeList"></div></article><article class="panel form-panel"><h3>Adicionar entrada</h3><form id="incomeForm"><label>Descrição<input id="incomeTitle" required></label><div class="two"><label>Valor<input id="incomeValue" type="number" min="0.01" step="0.01" required></label><label>Data<input id="incomeDate" type="date" required></label></div><label>Categoria<select id="incomeCategory"><option>Salário</option><option>Outros</option></select></label><button class="gold-button full">Salvar entrada</button></form></article></section>
+  <section id="gastos" class="page hidden"><h2>Gastos</h2><div class="total-card"><small>Total de gastos no mês</small><strong id="expensePageTotal">R$ 0,00</strong></div><article class="panel"><div id="expenseList"></div></article><article class="panel form-panel"><h3>Adicionar gasto</h3><form id="expenseForm"><label>Descrição<input id="expenseTitle" required></label><div class="two"><label>Valor<input id="expenseValue" type="number" min="0.01" step="0.01" required></label><label>Data<input id="expenseDate" type="date" required></label></div><label>Categoria<select id="expenseCategory"><option>Moradia</option><option>Alimentação</option><option>Transporte</option><option>Saúde</option><option>Lazer</option><option>Contas</option><option>Outros</option></select></label><button class="gold-button full">Salvar gasto</button></form></article></section>
+  <section id="calendario" class="page hidden"><h2>Calendário de contas</h2><div class="month-nav"><button id="prevMonth">‹</button><h3 id="monthName"></h3><button id="nextMonth">›</button></div><article class="panel"><div id="calendar" class="calendar"></div></article><button id="showBillForm" class="gold-button full">＋ Adicionar conta</button><article id="billFormPanel" class="panel form-panel hidden"><form id="billForm"><label>Nome da conta<input id="billTitle" required></label><div class="two"><label>Valor<input id="billValue" type="number" min="0.01" step="0.01" required></label><label>Vencimento<input id="billDue" type="date" required></label></div><button class="gold-button full" type="submit">Salvar conta</button></form></article><article class="panel"><h3>Contas cadastradas</h3><div id="billList"></div></article></section>
+  <section id="guardar" class="page hidden"><h2>Guardar dinheiro</h2><article class="panel savings-card"><small>TOTAL GUARDADO</small><strong id="savedTotal">R$ 0,00</strong><div class="progress"><span id="goalProgress"></span></div><small id="goalCaption">Defina sua meta de economia.</small></article><article class="panel form-panel"><h3>Registrar economia</h3><form id="savingForm"><label>Descrição<input id="savingTitle" required></label><label>Valor<input id="savingValue" type="number" min="0.01" step="0.01" required></label><button class="gold-button full">Guardar valor</button></form></article><article class="panel form-panel"><h3>Minha meta</h3><form id="goalForm"><label>Valor desejado<input id="goalValue" type="number" min="0" step="0.01"></label><button class="gold-button full">Atualizar meta</button></form></article><article class="panel"><h3>Histórico de economias</h3><div id="savingList"></div></article></section>
+  <section id="relatorios" class="page hidden"><h2>Relatórios</h2><div class="switch"><button id="monthlyReport" class="selected">Mensal</button><button id="annualReport">Anual</button></div><div class="month-nav"><button id="reportPrev">‹</button><h3 id="reportPeriod"></h3><button id="reportNext">›</button></div><div class="report-summary"><div><small>Entradas</small><b id="reportIncome"></b></div><div><small>Gastos</small><b id="reportExpense"></b></div></div><article class="panel"><div id="reportChart" class="bar-chart"></div><div id="reportDetails"></div></article></section>
+  <section id="mais" class="page hidden"><h2>Mais opções</h2><article class="panel more-list"><button id="exportData">⇩ <span>Exportar backup</span></button><button id="importData">⇧ <span>Importar backup</span></button><button id="changeWallpaper">◐ <span>Trocar papel de parede</span></button></article><input id="backupFile" type="file" accept="application/json" class="hidden"></section>
+ </main>
+ <nav class="bottom-nav"><button class="active" data-page="inicio"><b>⌂</b><small>Início</small></button><button data-page="lancamentos"><b>⇄</b><small>Lançamentos</small></button><button data-page="calendario"><b>▦</b><small>Contas</small></button><button data-page="guardar"><b>◇</b><small>Guardar</small></button><button data-page="relatorios"><b>▤</b><small>Relatórios</small></button></nav>
+</div>
+<script src="app.js?v=2"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
+</body></html>
